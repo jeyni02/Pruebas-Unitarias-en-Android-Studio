@@ -32,4 +32,14 @@ class CalculadoraTest {
     fun verificarNumerosNegativos() {
         assertEquals(-8, calculadora.sumar(-5,-3))
     }
+
+    @Test
+    fun pruebaFallidaIntencional() {
+
+        val calculadora = Calculadora()
+
+        val resultado = calculadora.sumar(5, 3)
+
+        assertEquals(10, resultado)
+    }
 }
