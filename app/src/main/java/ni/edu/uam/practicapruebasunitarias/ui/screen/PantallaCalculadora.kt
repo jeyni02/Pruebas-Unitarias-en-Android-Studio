@@ -1,48 +1,38 @@
-package ni.edu.uam.practicapruebasunitarias
+package ni.edu.uam.practicapruebasunitarias.ui.screen
 
-import androidx.compose.ui.test.assertTextEquals
-import androidx.compose.ui.test.junit4.createComposeRule
-import androidx.compose.ui.test.onNodeWithTag
-import androidx.compose.ui.test.onNodeWithText
-import androidx.compose.ui.test.performClick
-import ni.edu.uam.practicapruebasunitarias.ui.screen.PantallaCalculadora
-import org.junit.Rule
-import org.junit.Test
+import androidx.compose.foundation.layout.Column
+import androidx.compose.material3.Button
+import androidx.compose.material3.Text
+import androidx.compose.runtime.*
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
+import ni.edu.uam.practicapruebasunitarias.model.Calculadora
 
-class PantallaCalculadoraTest {
+@Composable
+fun PantallaCalculadora() {
+    val calculadora = Calculadora()
+    var resultado by remember { mutableStateOf("") }
 
-    @get:Rule
-    val composeTestRule = createComposeRule()
-
-    @Test
-    fun verificarBotonSumar() {
-
-        composeTestRule.setContent {
-            PantallaCalculadora()
+    Column {
+        Button(
+            onClick = {
+                resultado = calculadora.sumar(5, 3).toString()
+            }
+        ) {
+            Text("Sumar")
         }
 
-        composeTestRule
-            .onNodeWithText("Sumar")
-            .performClick()
-
-        composeTestRule
-            .onNodeWithTag("resultado")
-            .assertTextEquals("8")
-    }
-
-    @Test
-    fun verificarBotonRestar() {
-
-        composeTestRule.setContent {
-            PantallaCalculadora()
+        Button(
+            onClick = {
+                resultado = calculadora.restar(5, 3).toString()
+            }
+        ) {
+            Text("Restar")
         }
 
-        composeTestRule
-            .onNodeWithText("Restar")
-            .performClick()
-
-        composeTestRule
-            .onNodeWithTag("resultado")
-            .assertTextEquals("2")
+        Text(
+            text = resultado,
+            modifier = Modifier.testTag("resultado")
+        )
     }
 }

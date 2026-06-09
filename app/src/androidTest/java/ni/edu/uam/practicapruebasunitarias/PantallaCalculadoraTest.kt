@@ -2,6 +2,7 @@ package ni.edu.uam.practicapruebasunitarias
 
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createComposeRule
+import ni.edu.uam.practicapruebasunitarias.ui.screen.PantallaCalculadora
 import org.junit.Rule
 import org.junit.Test
 
@@ -11,18 +12,34 @@ class PantallaCalculadoraTest {
     val composeTestRule = createComposeRule()
 
     @Test
-    fun verificarBotonYResultado() {
+    fun verificarBotonSumar() {
 
         composeTestRule.setContent {
             PantallaCalculadora()
         }
 
         composeTestRule
-            .onNodeWithText("Calcular")
+            .onNodeWithText("Sumar")
             .performClick()
 
         composeTestRule
             .onNodeWithTag("resultado")
             .assertTextEquals("8")
+    }
+
+    @Test
+    fun verificarBotonRestar() {
+
+        composeTestRule.setContent {
+            PantallaCalculadora()
+        }
+
+        composeTestRule
+            .onNodeWithText("Restar")
+            .performClick()
+
+        composeTestRule
+            .onNodeWithTag("resultado")
+            .assertTextEquals("2")
     }
 }
