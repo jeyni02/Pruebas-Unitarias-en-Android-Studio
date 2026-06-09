@@ -1,50 +1,48 @@
-package ni.edu.uam.practicapruebasunitarias.ui.screen
+package ni.edu.uam.practicapruebasunitarias
 
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.Button
-import androidx.compose.material3.Text
-import androidx.compose.runtime.*
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.testTag
-import ni.edu.uam.practicapruebasunitarias.model.Calculadora
+import androidx.compose.ui.test.assertTextEquals
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import ni.edu.uam.practicapruebasunitarias.ui.screen.PantallaCalculadora
+import org.junit.Rule
+import org.junit.Test
 
-@Composable
-fun PantallaCalculadora() {
+class PantallaCalculadoraTest {
 
-    val calculadora = Calculadora()
+    @get:Rule
+    val composeTestRule = createComposeRule()
 
-    var resultado by remember {
-        mutableStateOf("")
+    @Test
+    fun verificarBotonSumar() {
+
+        composeTestRule.setContent {
+            PantallaCalculadora()
+        }
+
+        composeTestRule
+            .onNodeWithText("Sumar")
+            .performClick()
+
+        composeTestRule
+            .onNodeWithTag("resultado")
+            .assertTextEquals("8")
     }
 
-    Column(
-        modifier = Modifier.fillMaxSize(),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center
-    ) {
+    @Test
+    fun verificarBotonRestar() {
 
-        Button(
-            onClick = {
-                resultado = calculadora.sumar(5, 3).toString()
-            }
-        ) {
-            Text("Sumar")
+        composeTestRule.setContent {
+            PantallaCalculadora()
         }
 
-        Button(
-            onClick = {
-                resultado = calculadora.restar(5, 3).toString()
-            }
-        ) {
-            Text("Restar")
-        }
+        composeTestRule
+            .onNodeWithText("Restar")
+            .performClick()
 
-        Text(
-            text = resultado,
-            modifier = Modifier.testTag("resultado")
-        )
+        composeTestRule
+            .onNodeWithTag("resultado")
+            .assertTextEquals("2")
     }
 }
